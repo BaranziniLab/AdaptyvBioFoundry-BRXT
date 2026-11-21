@@ -1,9 +1,5 @@
-"""Command-line entry point for AdaptyvBioFoundryAgent."""
+"""Command line entry point for AdaptyvBioFoundryAgent (the manifest's entry_point)."""
 
-from __future__ import annotations
+from adaptyvbiofoundryagent.server import main
 
-from .server import main as server_main
-
-
-def main() -> None:
-    server_main()
+__all__ = ["main"]

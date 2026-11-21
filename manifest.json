@@ -1,25 +1,18 @@
 {
   "name": "adaptyvbiofoundryagent",
   "display_name": "AdaptyvBioFoundryAgent",
-  "description": "MCP adapter for Adaptyv-style protein engineering design-build-test workflows, sequence libraries, experiment metadata, and result retrieval with guarded API calls.",
-  "version": "0.1.0",
+  "description": "Read Adaptyv Foundry targets, sequences, experiments, quotes and results, and make writes that Biorouter asks you to approve. Your token goes only to devs.adaptyvbio.com.",
+  "version": "0.2.0",
   "entry_point": "adaptyvbiofoundryagent",
   "repository": "https://github.com/BaranziniLab/AdaptyvBioFoundryAgent",
   "license": "Apache-2.0",
-  "tools_count": 6,
+  "tools_count": 3,
   "env_vars": [
     {
-      "key": "ADAPTYV_API_BASE_URL",
-      "required": false,
-      "auto_propagate": true,
-      "description": "Override base URL for an Adaptyv-compatible API",
-      "secret": false
-    },
-    {
       "key": "ADAPTYV_API_KEY",
-      "required": false,
+      "required": true,
       "auto_propagate": false,
-      "description": "Optional Adaptyv API key",
+      "description": "Adaptyv Foundry API token from the Adaptyv portal",
       "secret": true
     },
     {
@@ -34,7 +27,7 @@
   "skills": [
     {
       "name": "adaptyv-biofoundry",
-      "description": "Use AdaptyvBioFoundryAgent for Adaptyv-style protein engineering biofoundry workflows workflows with guarded API access."
+      "description": "How to call AdaptyvBioFoundryAgent's tools to read Foundry targets, experiments and results."
     }
   ]
 }

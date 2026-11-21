@@ -1,0 +1,59 @@
+{
+  "kit_spec": 1,
+  "service": "adaptyv",
+  "service_title": "Adaptyv Foundry",
+  "kind": "adapter",
+  "log_level_env": "ADAPTYV_LOG_LEVEL",
+  "instructions": "Submitting or confirming an experiment can spend money. Estimate first with the cost-estimate route, show the person the estimate, and use adaptyv_write only when they approve. Paying invoices and managing tokens or webhooks are not offered.",
+  "targets": [
+    {
+      "name": "foundry",
+      "title": "Adaptyv Foundry API v1",
+      "base_url": "https://devs.adaptyvbio.com/api/v1",
+      "credential": {
+        "env": "ADAPTYV_API_KEY",
+        "scheme": "bearer"
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "read_post_routes": [
+        "/experiments/cost-estimate"
+      ],
+      "write_routes": [
+        {
+          "method": "POST",
+          "path": "/experiments"
+        },
+        {
+          "method": "PATCH",
+          "path": "/experiments/*"
+        },
+        {
+          "method": "POST",
+          "path": "/experiments/*/submit"
+        },
+        {
+          "method": "POST",
+          "path": "/experiments/*/quote/confirm"
+        },
+        {
+          "method": "POST",
+          "path": "/sequences"
+        },
+        {
+          "method": "POST",
+          "path": "/targets/request-custom"
+        }
+      ],
+      "documentation": "https://foundry-api-docs.adaptyvbio.com/",
+      "examples": [
+        "/info/health",
+        "/targets",
+        "/experiments"
+      ]
+    }
+  ],
+  "id": "adaptyvbiofoundryagent",
+  "display_name": "AdaptyvBioFoundryAgent"
+}

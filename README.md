@@ -1,26 +1,61 @@
 # AdaptyvBioFoundryAgent
 
-MCP adapter for Adaptyv-style protein engineering design-build-test workflows, sequence libraries, experiment metadata, and result retrieval with guarded API calls.
+Read Adaptyv Foundry targets, sequences, experiments, quotes and results, and make writes that Biorouter asks you to approve. Your token goes only to devs.adaptyvbio.com.
 
-This BioRouter extension is distributed as a BRXT bundle and licensed under Apache-2.0. Use it to inspect sequence libraries, plan experiment submissions, fetch result metadata, and keep wet-lab API calls provenance-first.
+Current version: **0.2.0**
+
+This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
+1.0.0. Install it from BAAM in Biorouter, or from a file:
+
+```bash
+biorouter extension install dist/adaptyvbiofoundryagent.brxt
+```
 
 ## Tools
 
-- `get_adaptyvbiofoundryagent_status`
-- `list_adaptyvbiofoundryagent_api_targets`
-- `call_adaptyvbiofoundryagent_api`
-- `plan_adaptyvbiofoundryagent_command`
-- `run_adaptyvbiofoundryagent_command`
-- `summarize_adaptyvbiofoundryagent_resource`
+- `adaptyv_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `adaptyv_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
+- `adaptyv_write`: changes data on a declared write route. It is marked destructive, so Biorouter asks you before every call.
 
-HTTP mutation methods are blocked unless the caller supplies `allow_mutation=true` after explicit user approval. Local command execution is disabled by default because the allowlist is empty; if commands are added later, `run_adaptyvbiofoundryagent_command` still requires `allow_execute=true`.
+## Targets
 
-## Install
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `foundry` | `https://devs.adaptyvbio.com/api/v1` | `ADAPTYV_API_KEY` (bearer) | GET `/**`, POST `/experiments/cost-estimate` | POST `/experiments`, PATCH `/experiments/*`, POST `/experiments/*/submit`, POST `/experiments/*/quote/confirm`, POST `/sequences`, POST `/targets/request-custom` |
+
+## Settings
+
+| Variable | Required | Secret | Purpose |
+| --- | --- | --- | --- |
+| `ADAPTYV_API_KEY` | yes | yes | Adaptyv Foundry API token from the Adaptyv portal |
+| `ADAPTYV_LOG_LEVEL` | no | no | Logging level |
+
+## How it protects your credentials
+
+- Each credential is attached only to requests for its own target's host. A full URL
+  that names another host, a path starting with `//`, plain `http` and a redirect to
+  another host are all refused, so a prompt that names a URL cannot move a key off
+  the service it belongs to.
+- Reads use `GET`, or `POST` on the routes declared as reads. Writes go through a
+  separate tool that Biorouter asks you to approve every time, and only to declared
+  routes.
+- The extension never runs a local command. Use Biorouter's Developer shell for that.
+- Credential values never appear in tool results, error messages or logs.
+
+## Develop and release
 
 ```bash
-biorouter extension install adaptyvbiofoundryagent.brxt
+uv sync
+uv run python -m unittest discover -s tests -v   # contract tests and leak suite
+uv run python scripts/build_brxt.py               # writes dist/adaptyvbiofoundryagent.brxt and SHA256SUMS
+uv run python scripts/version.py X.Y.Z            # moves every version string together
 ```
+
+Push a tag `vX.Y.Z` equal to the manifest version to publish a release. The release
+workflow refuses any other tag. Do not edit `src/adaptyvbiofoundryagent/_kit/` or `tests/kit_testing/`:
+they are vendored from the kit in the Biorouter repository
+(`scripts/brxt-adapter-kit/`, documented in `docs/extensions/brxt-adapter-kit.md`).
 
 ## License
 
-Apache-2.0.
+Apache-2.0. See `LICENSE` and `NOTICE`.

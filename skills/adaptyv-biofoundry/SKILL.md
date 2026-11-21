@@ -1,26 +1,31 @@
 ---
 name: adaptyv-biofoundry
-description: Use AdaptyvBioFoundryAgent for Adaptyv-style protein engineering biofoundry workflows workflows, source provenance, and guarded API/tool access.
-license: Apache-2.0
-user-invocable: true
+description: "How to call AdaptyvBioFoundryAgent's tools to read Foundry targets, experiments and results."
 ---
 
-# AdaptyvBioFoundryAgent
+# Calling AdaptyvBioFoundryAgent
 
-Use this skill when work needs Adaptyv-style protein engineering biofoundry workflows rather than prompt-only reasoning.
+This skill says how to call the AdaptyvBioFoundryAgent extension's tools. For the method itself, use the BAAM skill `structural-biology`.
 
-## Workflow
+## Tools
 
-1. Call `get_adaptyvbiofoundryagent_status` to confirm configured environment variables, targets, and Apache-2.0 license metadata.
-2. Call `list_adaptyvbiofoundryagent_api_targets` before using any API target name.
-3. Prefer read-only `GET`, `HEAD`, or `OPTIONS` API calls. For mutation-capable methods, require explicit user approval and pass `allow_mutation=true`.
-4. Preserve returned identifiers, URLs, timestamps, accessions, DOIs, job IDs, or status fields in the final answer.
-5. Use `summarize_adaptyvbiofoundryagent_resource` for exported JSON payloads before drawing conclusions.
-6. Do not run local commands unless the user approves the exact command and `allow_execute=true` is supplied.
+- `adaptyv_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `adaptyv_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
+- `adaptyv_write`: changes data on a declared write route. It is marked destructive, so Biorouter asks you before every call.
 
-## Guardrails
+## Targets
 
-- Treat credentials as secrets; never print API keys or tokens.
-- Distinguish API-reported facts from inference.
-- Keep wet-lab, clinical, regulatory, and compute-impacting actions as plans until the user explicitly approves them.
-- When an API result is incomplete or unauthenticated, say so clearly.
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `foundry` | `https://devs.adaptyvbio.com/api/v1` | `ADAPTYV_API_KEY` (bearer) | GET `/**`, POST `/experiments/cost-estimate` | POST `/experiments`, PATCH `/experiments/*`, POST `/experiments/*/submit`, POST `/experiments/*/quote/confirm`, POST `/sequences`, POST `/targets/request-custom` |
+
+## Rules
+
+- Call `adaptyv_status` first. It shows which targets are configured and which
+  settings are missing, without showing any value.
+- Pass `path` relative to the target's base URL, for example `/info/health`. Put
+  query values in `query`, not in the path.
+- A full URL is accepted only on the target's own host. The extension refuses any
+  other host, so do not try to reach other services through it.
+- Never put a credential in a tool argument. The extension attaches it.
+- `adaptyv_write` changes data. Use it only for what the person asked for; Biorouter asks them to approve every call.
