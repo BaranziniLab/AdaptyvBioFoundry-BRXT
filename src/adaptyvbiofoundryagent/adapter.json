@@ -15,7 +15,10 @@
         "scheme": "bearer"
       },
       "get_routes": [
-        "/**"
+        "/**",
+        "/experiments",
+        "/experiments/*",
+        "/sequences"
       ],
       "read_post_routes": [
         "/experiments/cost-estimate"
