@@ -1,4 +1,4 @@
-# AdaptyvBioFoundryAgent
+# Adaptyv Biofoundry
 
 Read Adaptyv Foundry targets, sequences, experiments, quotes and results, and make writes that Biorouter asks you to approve. Your token goes only to devs.adaptyvbio.com.
 
@@ -55,6 +55,23 @@ Push a tag `vX.Y.Z` equal to the manifest version to publish a release. The rele
 workflow refuses any other tag. Do not edit `src/adaptyvbiofoundryagent/_kit/` or `tests/kit_testing/`:
 they are vendored from the kit in the Biorouter repository
 (`scripts/brxt-adapter-kit/`, documented in `docs/extensions/brxt-adapter-kit.md`).
+
+## Provenance and credits
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+### Software credits
+
+| Source | Version | Licence | Credit |
+| --- | --- | --- | --- |
+| [fastmcp](https://github.com/PrefectHQ/fastmcp) | 4.2.3 | Apache-2.0 | Prefect |
+| [httpx](https://github.com/encode/httpx) | 0.28.1 | BSD-3-Clause | Encode OSS Ltd |
+| [pydantic](https://github.com/pydantic/pydantic) | 2.13.4 | MIT | Pydantic Services Inc. and individual contributors |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 2.3.0 | MIT | Anthropic, PBC |
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
 
 ## License
 

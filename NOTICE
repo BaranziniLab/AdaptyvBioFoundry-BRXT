@@ -1,7 +1,34 @@
-AdaptyvBioFoundryAgent
-Copyright 2026 The Regents of the University of California
+Adaptyv Biofoundry
+Copyright 2026 Baranzini Lab, University of California, San Francisco
 
 Licensed under the Apache License, Version 2.0.
 
 Built with the Biorouter BRXT adapter kit 1.0.1 (Apache-2.0), whose
 files are vendored under src/adaptyvbiofoundryagent/_kit/ and tests/kit_testing/.
+
+Additional software attribution
+
+* FastMCP, version 4.2.3
+  https://github.com/PrefectHQ/fastmcp
+  Licence: Apache-2.0
+  Credit: Prefect
+
+* HTTPX, version 0.28.1
+  https://github.com/encode/httpx
+  Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).
+  Licence: BSD-3-Clause
+  Credit: Encode OSS Ltd
+
+* Pydantic, version 2.13.4
+  https://github.com/pydantic/pydantic
+  Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.
+  Licence: MIT
+  Credit: Pydantic Services Inc. and individual contributors
+
+* MCP Python SDK, version 2.3.0
+  https://github.com/modelcontextprotocol/python-sdk
+  Copyright (c) 2024 Anthropic, PBC
+  Licence: MIT
+  Credit: Anthropic, PBC
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
