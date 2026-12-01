@@ -8,24 +8,24 @@ files are vendored under src/adaptyvbiofoundryagent/_kit/ and tests/kit_testing/
 
 Additional software attribution
 
-* fastmcp 4.2.3
+* FastMCP, version 4.2.3
   https://github.com/PrefectHQ/fastmcp
   Licence: Apache-2.0
   Credit: Prefect
 
-* httpx 0.28.1
+* HTTPX, version 0.28.1
   https://github.com/encode/httpx
   Copyright © 2019, Encode OSS Ltd.
   Licence: BSD-3-Clause
   Credit: Encode OSS Ltd
 
-* pydantic 2.13.4
+* Pydantic, version 2.13.4
   https://github.com/pydantic/pydantic
   Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.
   Licence: MIT
   Credit: Pydantic Services Inc. and individual contributors
 
-* MCP Python SDK 2.3.0
+* MCP Python SDK, version 2.3.0
   https://github.com/modelcontextprotocol/python-sdk
   Copyright (c) 2024 Anthropic, PBC
   Licence: MIT
