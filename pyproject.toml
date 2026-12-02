@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "adaptyvbiofoundryagent"
-version = "0.2.0"
+version = "0.2.1"
 description = "Read Adaptyv Foundry targets, sequences, experiments, quotes and results, and make writes that Biorouter asks you to approve. Your token goes only to devs.adaptyvbio.com."
 readme = "README.md"
 license = {text = "Apache-2.0"}
