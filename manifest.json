@@ -2,7 +2,7 @@
   "name": "adaptyvbiofoundryagent",
   "display_name": "AdaptyvBioFoundryAgent",
   "description": "Read Adaptyv Foundry targets, sequences, experiments, quotes and results, and make writes that Biorouter asks you to approve. Your token goes only to devs.adaptyvbio.com.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "adaptyvbiofoundryagent",
   "repository": "https://github.com/BaranziniLab/AdaptyvBioFoundryAgent",
   "license": "Apache-2.0",
